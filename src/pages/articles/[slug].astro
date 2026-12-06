@@ -11,8 +11,19 @@ export async function getStaticPaths() {
 const { article } = Astro.props;
 const { Content } = await render(article);
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: article.data.date.toISOString(),
+  url: new URL(`/articles/${article.id}/`, Astro.site).toString(),
+  author: { '@id': 'https://piotrpozniak.com/#person' },
+  publisher: { '@id': 'https://piotrpozniak.com/#person' },
+  inLanguage: 'en',
+}];
 ---
-<Base title={article.data.title} description={article.data.description}>
+<Base title={article.data.title} description={article.data.description} ogType="article" schema={schema}>
   <article class="section">
     <div class="wrap">
       <p class="eyebrow"><a href="/articles/">Articles</a> · {fmt.format(article.data.date)}</p>

@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { BOOKING_URL } from '../config';
+import { faq } from '../data/faq';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 
 const studies = (await getCollection('caseStudies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const featured = studies.find((s) => s.data.featured) ?? studies[0];
@@ -26,7 +33,7 @@ const steps = [
   { label: '04 · Monthly', title: 'Retainer', text: 'Your part-time CTO: new modules, monitoring, a roadmap.' },
 ];
 ---
-<Base>
+<Base schema={[faqSchema]}>
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Fractional CTO for events, entertainment and hospitality businesses</p>
@@ -123,6 +130,20 @@ const steps = [
     </div>
   </section>
 
+  <section class="section sand" id="faq">
+    <div class="wrap split">
+      <h2 class="h2">Questions owners ask</h2>
+      <dl class="faq">
+        {faq.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
   <section class="book" id="book">
     <div class="wrap">
       <h2>Outgrown your spreadsheets?</h2>
@@ -180,6 +201,10 @@ const steps = [
   .quote blockquote { max-width: 880px; margin: 0 auto; }
   .quote blockquote p { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.25; letter-spacing: -0.5px; }
   .quote footer { margin-top: 20px; color: var(--muted); }
+
+  .faq { flex: 2 1 560px; margin: 0; display: grid; gap: 32px; }
+  .faq dt { font-family: var(--display); font-weight: 600; font-size: 21px; margin-bottom: 8px; }
+  .faq dd { margin: 0; color: #444; max-width: 680px; }
 
   .book { background: var(--crimson); color: #fff; padding: 112px 0 72px; }
   .book h2 { font-size: clamp(48px, 9vw, 128px); line-height: 1; letter-spacing: -0.03em; }

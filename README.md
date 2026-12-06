@@ -27,3 +27,10 @@ npm run build    # output in dist/
 - Production branch: `main`; every other branch and pull request gets its own preview URL.
 
 Turn on Cloudflare Web Analytics for the project in the Cloudflare dashboard; it sets no cookies.
+
+## Search and AI visibility
+
+- Structured data (JSON-LD): Person, ProfessionalService and WebSite on every page (`src/data/schema.ts`), FAQPage on the homepage (`src/data/faq.ts`), Article and BreadcrumbList on case studies, BlogPosting on articles.
+- `/llms.txt` is generated at build time from the same content (`src/pages/llms.txt.ts`).
+- `public/robots.txt` allows search engines and AI crawlers. In Cloudflare, also check **Security → AI crawl control** so AI search crawlers are not blocked at the network level.
+- Social share image: `public/og.png` (1200×630).
