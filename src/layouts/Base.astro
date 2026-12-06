@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { BOOKING_URL, SITE_TITLE, SITE_DESCRIPTION, UPWORK_URL, CLUTCH_URL, LINKEDIN_URL, MEDIUM_URL } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE_DESCRIPTION } = Astro.props;
+const pageTitle = title ? `${title} — Piotr Pozniak` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="site-nav">
+      <nav class="wrap" aria-label="Main">
+        <a class="logo" href="/">piotr pozniak</a>
+        <div class="nav-links">
+          <a href="/case-studies/">Case studies</a>
+          <a href="/#how">How I work</a>
+          <a href="/about/">About</a>
+          <a href="/articles/">Articles</a>
+          <a class="btn btn-primary" href={BOOKING_URL}>Book a call</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {year} Piotr Pozniak · Crete, working across the EU</span>
+        <span>
+          {UPWORK_URL ? <a href={UPWORK_URL}>100% Job Success on Upwork</a> : '100% Job Success on Upwork'}
+          {' · '}
+          <a href={CLUTCH_URL}>5.0 on Clutch</a>
+          {LINKEDIN_URL && <>{' · '}<a href={LINKEDIN_URL}>LinkedIn</a></>}
+          {' · '}
+          <a href={MEDIUM_URL}>Medium</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

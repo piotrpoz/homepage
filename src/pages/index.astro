@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { BOOKING_URL } from '../config';
+
+const studies = (await getCollection('caseStudies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const featured = studies.find((s) => s.data.featured) ?? studies[0];
+const others = studies.filter((s) => s !== featured);
+
+const facts = [
+  { value: '15+ years', text: 'building the systems businesses run on, from airport ground handling to VFX studios' },
+  { value: '9 in 10', text: 'clients came back with more work' },
+  { value: '7 countries', text: 'clients across Europe, North America and Australia' },
+];
+const clients = ['Make Music Memories', 'Big Lazy Panda', 'Municipality of Rethymno'];
+const pains = [
+  { title: 'Chasing invoices', text: 'Money is owed to you, and nobody can say exactly how much.' },
+  { title: 'Payroll in spreadsheets', text: 'Paying your staff takes days, and one typo costs real money.' },
+  { title: 'Leads gone cold', text: 'Enquiries wait in an inbox until the client books elsewhere.' },
+  { title: "Tools that don't talk", text: 'The same data is typed into three systems by hand.' },
+];
+const steps = [
+  { label: '01 · Free, 30 min', title: 'Diagnostic call', text: 'I name the two or three biggest leaks I hear.' },
+  { label: '02 · 2 weeks, from €2,500', title: 'Leak audit', text: 'Each leak gets a euro value and a 90-day roadmap.' },
+  { label: '03 · 1–4 weeks', title: 'Build sprint', text: 'One system at a fixed scope and price.' },
+  { label: '04 · Monthly', title: 'Retainer', text: 'Your part-time CTO: new modules, monitoring, a roadmap.' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Fractional CTO for events, entertainment and hospitality businesses</p>
+      <h1>Your operations are leaking money. I find it and fix it.</h1>
+      <div class="hero-foot">
+        <p class="lead">Automation, finance operations and custom tools that pay for themselves. Delivered in weeks, not quarters.</p>
+        <a class="btn btn-outline" href={BOOKING_URL}>Book a 30-minute ops diagnostic <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap">
+      <div class="facts">
+        {facts.map((f) => (
+          <div class="fact">
+            <div class="fact-value">{f.value}</div>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="clients">
+        <p>Trusted by</p>
+        {clients.map((c) => <span>{c}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap split">
+      <h2 class="h2">Sound familiar?</h2>
+      <div class="pains">
+        {pains.map((p) => (
+          <div>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2 class="h2">How we work together</h2>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li>
+            <p class="step-label">{s.label}</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section work" id="work">
+    <div class="wrap">
+      <h2 class="h2">Case studies</h2>
+      {featured && (
+        <div class="feature">
+          <div class="feature-main">
+            <p class="feature-tag">Featured · {featured.data.sector}</p>
+            <h3>{featured.data.title}</h3>
+            <p>{featured.data.summary}</p>
+            <a class="btn btn-primary" href={`/case-studies/${featured.id}/`}>Read the case study</a>
+          </div>
+          <dl class="feature-meta">
+            <div><dt>Sector</dt><dd>{featured.data.sector}</dd></div>
+            <div><dt>Timeline</dt><dd>{featured.data.timeline}</dd></div>
+            <div><dt>Built</dt><dd>{featured.data.built}</dd></div>
+            <div><dt>Region</dt><dd>{featured.data.region}</dd></div>
+          </dl>
+        </div>
+      )}
+      <div class="cards">
+        {others.map((s) => (
+          <a class="card" href={`/case-studies/${s.id}/`}>
+            <p>{s.data.client} · {s.data.sector}</p>
+            <h3>{s.data.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>
+        <p>“I didn't know if we were breaking even, if we were losing money or making great money.”</p>
+        <footer>Brad Powell, CEO, Big Lazy Panda, on life before the system</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <h2>Outgrown your spreadsheets?</h2>
+      <div class="book-foot">
+        <p>30 minutes, no pitch. You'll leave knowing where your biggest leak is.</p>
+        <a class="btn btn-light" href={BOOKING_URL}>Book a diagnostic call <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 112px 0 80px; }
+  .hero .eyebrow { margin-bottom: 24px; }
+  .hero h1 { max-width: 980px; font-size: clamp(44px, 7vw, 96px); line-height: 1.02; letter-spacing: -0.03em; }
+  .hero-foot { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; margin-top: 48px; }
+  .lead { max-width: 520px; font-size: 19px; color: var(--text); }
+
+  .proof { padding-bottom: 96px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+  .fact { border-top: 1px solid var(--ink); padding-top: 20px; }
+  .fact-value { font-family: var(--display); font-size: 48px; letter-spacing: -1.5px; line-height: 1.1; }
+  .fact p { margin-top: 6px; color: var(--muted); }
+  .clients { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; margin-top: 56px; }
+  .clients p { font-size: 14px; color: var(--muted); }
+  .clients span { font-family: var(--display); font-weight: 600; font-size: 20px; color: #666; }
+
+  .sand { background: var(--sand); }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; }
+  .split .h2 { flex: 1 1 300px; }
+  .pains { flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px 40px; }
+  .pains h3, .steps h3 { font-weight: 600; font-size: 21px; margin-bottom: 8px; }
+  .pains p, .steps p { color: #444; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--ink); }
+  .steps li { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); }
+  .steps .step-label { font-size: 14px; color: var(--crimson); margin-bottom: 10px; }
+
+  .work { padding-top: 0; }
+  .feature { background: var(--ink); color: #fff; border-radius: 8px; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; }
+  .feature-main { flex: 1 1 380px; min-width: 0; }
+  .feature-tag { font-size: 14px; color: #bbb; }
+  .feature h3 { font-size: 34px; letter-spacing: -0.5px; line-height: 1.15; margin: 14px 0; }
+  .feature-main > p:not(.feature-tag) { color: #ccc; margin-bottom: 24px; }
+  .feature-meta { flex: 1 1 300px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-content: start; margin: 0; }
+  .feature-meta dt { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #999; }
+  .feature-meta dd { margin: 6px 0 0; font-size: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px; }
+  .card { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
+  .card p { font-size: 14px; color: var(--muted); }
+  .card h3 { font-size: 24px; margin-top: 10px; }
+  .card:hover { border-color: var(--crimson); }
+
+  .quote { padding: 0 0 112px; }
+  .quote blockquote { max-width: 880px; margin: 0 auto; }
+  .quote blockquote p { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.25; letter-spacing: -0.5px; }
+  .quote footer { margin-top: 20px; color: var(--muted); }
+
+  .book { background: var(--crimson); color: #fff; padding: 112px 0 72px; }
+  .book h2 { font-size: clamp(48px, 9vw, 128px); line-height: 1; letter-spacing: -0.03em; }
+  .book-foot { border-top: 1px solid rgba(255, 255, 255, 0.4); margin-top: 56px; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .book-foot p { max-width: 520px; }
+</style>

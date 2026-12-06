@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects: <old path> <new path> <status>
+# Add every URL from the old WordPress site here before switching the domain,
+# so old links and search results keep working. Examples:
+# /blog/            /articles/        301
+# /pl/*             /                 301
