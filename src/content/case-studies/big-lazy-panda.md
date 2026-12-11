@@ -2,7 +2,7 @@
 title: Three tools and a spreadsheet became one live view of profit
 client: Big Lazy Panda
 sector: VFX studio
-summary: One project-management system replaced a master spreadsheet, FileMaker and TSheets, giving the owner a live view of whether each job makes money.
+summary: Bids, staff time and invoices in one system, so the owner sees whether each job makes money.
 built: Project and finance tracking
 timeline: "2019"
 region: California, USA

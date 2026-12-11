@@ -10,6 +10,6 @@ export const MEDIUM_URL = 'https://piotr-pozniak.medium.com/';
 export const UPWORK_URL = ''; // public profile URL, links the "100% Job Success" line
 export const CLUTCH_URL = 'https://clutch.co/profile/beaverhead';
 
-export const SITE_TITLE = 'Piotr Pozniak — Fractional CTO for service businesses';
+export const SITE_TITLE = 'AI and automation consultant in Crete, Greece | Piotr Pozniak';
 export const SITE_DESCRIPTION =
-  'I find where your operations leak money and time, then build the automations and tools that stop it. For events, entertainment and hospitality businesses across Europe.';
+  "You don't need more staff, you need less admin. AI, automation and custom software for service businesses in Greece and across Europe, designed and built by Piotr Pozniak.";

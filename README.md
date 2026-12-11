@@ -1,6 +1,6 @@
 # piotrpozniak.com
 
-Static site built with [Astro](https://astro.build), deployed to Cloudflare Pages on every push.
+Static site built with [Astro](https://astro.build), deployed to Cloudflare Workers on every push.
 
 ## Editing content
 
@@ -18,15 +18,17 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 ```
 
-## Cloudflare Pages settings
+## Cloudflare Workers settings
 
-- Framework preset: Astro
+The site is served as static assets by a Cloudflare Worker (`wrangler.jsonc`).
+
 - Build command: `npm run build`
-- Build output directory: `dist`
-- Environment variable: `NODE_VERSION` = `22`
-- Production branch: `main`; every other branch and pull request gets its own preview URL.
+- Deploy command: `npx wrangler deploy`
+- Build variable: `NODE_VERSION` = `22`
+- Production branch: `main`; preview builds are on for other branches and pull requests.
+- The Worker's name in Cloudflare must match `"name"` in `wrangler.jsonc` (`homepage`).
 
-Turn on Cloudflare Web Analytics for the project in the Cloudflare dashboard; it sets no cookies.
+Turn on Cloudflare Web Analytics in the Cloudflare dashboard; it sets no cookies.
 
 ## Search and AI visibility
 

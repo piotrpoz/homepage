@@ -1,27 +1,27 @@
 // Questions shown on the homepage and published as FAQPage structured data.
 export const faq = [
   {
-    q: 'What does a fractional CTO do for a service business?',
-    a: 'I act as your part-time head of technology. I find where your operations lose money and time, decide with you what to fix first, build the automations and tools that fix it, and keep them running. You get senior expertise without hiring a full-time CTO or an agency.',
+    q: 'What can AI and automation do for a service business?',
+    a: 'Take the routine work off your team: paying staff and freelancers, issuing and chasing invoices, matching payments, answering and sorting enquiries, keeping bookings and calendars in sync, and reading documents so nobody has to retype them.',
   },
   {
-    q: 'How much does it cost?',
-    a: 'The first 30-minute diagnostic call is free. The Operations Leak Audit takes two weeks and starts from €2,500. Build sprints have a fixed scope and price, agreed after the audit. Ongoing support is a monthly retainer.',
+    q: 'Do I need a full-time IT person, or is a consultant enough?',
+    a: "It depends on how much technology work you have. If it's a few days a month, a part-time CTO costs far less than a salary: I keep your systems running, advise on technology decisions and plan the roadmap and budget with you.",
   },
   {
-    q: 'Do I need to be technical to work with you?',
-    a: 'No. Most of my clients are business owners, not engineers. I explain everything in plain language, so you always know what I am doing, why, and what it costs.',
+    q: 'How much does AI and automation cost for a small business?',
+    a: 'The first call is free. The two-week AI and automation check-up starts from €2,500. Each build sprint has a fixed price, agreed before we start. Ongoing support is a monthly fee, and I design systems to keep running costs low.',
   },
   {
-    q: 'What kind of businesses do you work with?',
-    a: 'Owner-led service businesses with many staff or contractors and a lot of transactions, mainly in events, entertainment and hospitality. If your back office runs on spreadsheets and inboxes, we should talk.',
+    q: 'Will my staff accept a new system?',
+    a: "They're part of it from the start. I talk to the people who do the work, introduce changes step by step, and record a video walkthrough of every change. At one client, the staff now ask for a walkthrough before each new change.",
   },
   {
-    q: 'Which tools do you use?',
-    a: 'Whatever solves the problem with the least moving parts: your existing tools where they do the job, n8n for automations, custom software where nothing off the shelf fits, and AI where it saves real time.',
+    q: 'How do you handle payments and personal data?',
+    a: "Anything that moves money runs on proven, predictable software, not AI. AI only handles the parts rules can't, like reading a messy document, and I review what it builds before it goes live.",
   },
   {
-    q: 'Where are you based?',
-    a: 'In Crete, Greece. I work remotely with clients across Europe, in English, and meet clients in Crete in person.',
+    q: 'Do you only work in Crete? Do you work remotely or on site?',
+    a: "I'm an AI and automation consultant based in Crete, Greece, and I work with clients across Greece and Europe, in English. The work is mainly remote. When it helps, I come on site, especially at the start, while I get to know your business and your team.",
   },
 ];
