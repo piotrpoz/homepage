@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING_URL } from '../config';
+---
+<Base title="About" description="AI and automation consultant and software engineer in Crete, Greece, fixing business operations with software since 2014.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1 class="page-title">I've been fixing business operations with software since 2014.</h1>
+      <!-- TODO(Piotr): interim version. The full About page (background, values, portrait) comes in the next round. -->
+      <div class="prose">
+        <p>I started out building software for aviation: ground-handling safety apps, departure control and passenger boarding systems for airports. That taught me how serious systems are built, and how much a business depends on them working every day.</p>
+        <p>In 2014 I founded The Beaverhead, a software agency. Its focus was the same as mine is today: saving business owners time and money by fixing how their operations run. I ran the company, hired and managed people, and worked with clients in the UK, the US, Canada, Australia, France, Poland and Greece.</p>
+        <p>Along the way I co-founded display.church, a SaaS product that grew to 400 paying customers, and built Revisual, a platform now used by the Municipality of Rethymno.</p>
+        <p>Today I work on my own, as an AI and automation consultant and software engineer for service businesses. I find where time and money are being wasted, then design and build the systems that fix it. I work with a few clients at a time, and most stay for years.</p>
+        <p>I'm based in Crete, Greece, and work with clients across Greece and Europe, in English.</p>
+        <h2>How I work</h2>
+        <ul>
+          <li><strong>Processes before software.</strong> If a clearer process fixes it, I'll say so before anyone writes code.</li>
+          <li><strong>Plain language.</strong> You'll always know what I'm doing, why, and what it costs.</li>
+          <li><strong>A fixed price for every sprint.</strong> Each sprint has a clear result and price, agreed up front.</li>
+          <li><strong>Your team on board.</strong> Every change comes with a video walkthrough your staff can come back to.</li>
+        </ul>
+      </div>
+      <p class="about-cta"><a class="btn btn-primary" href={BOOKING_URL}>Book a 30-minute call</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-title { margin: 20px 0 48px; max-width: 900px; font-size: clamp(36px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.02em; }
+  .about-cta { margin-top: 40px; }
+</style>

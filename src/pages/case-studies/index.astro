@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const studies = (await getCollection('caseStudies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Case studies" description="Operations, automation and rescue work for service businesses.">
+  <section class="section">
+    <div class="wrap">
+      <h1 class="page-title">Case studies</h1>
+      <ul class="list">
+        {studies.map((s) => (
+          <li>
+            <a href={`/case-studies/${s.id}/`}>
+              <p class="meta">{s.data.client} · {s.data.sector}</p>
+              <h2>{s.data.title}</h2>
+              <p class="sum">{s.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-title { font-size: clamp(40px, 6vw, 72px); letter-spacing: -0.02em; margin-bottom: 48px; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .list a { display: block; padding: 32px 0; text-decoration: none; }
+  .meta { font-size: 14px; color: var(--muted); }
+  .list h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.5px; margin: 8px 0; }
+  .sum { color: var(--text); max-width: 720px; }
+</style>

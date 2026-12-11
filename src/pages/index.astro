@@ -1,0 +1,285 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { BOOKING_URL } from '../config';
+import { faq } from '../data/faq';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const studies = (await getCollection('caseStudies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const featured = studies.find((s) => s.data.featured) ?? studies[0];
+const others = studies.filter((s) => s !== featured);
+
+const facts = [
+  { value: '15+ years', text: 'building business software: CRMs, payout and invoicing automation, airport operations software and SaaS products' },
+  { value: '7 countries', text: 'clients across Europe, North America and Australia' },
+  { value: 'One person, start to finish', text: 'I find the problem, design the fix and build it myself' },
+];
+const clients = ['Make Music Memories', 'Big Lazy Panda', 'Municipality of Rethymno'];
+const pains = [
+  { title: '“I have no time for anything.”', text: 'Deals, staff, payments, checks. Everything runs through you, and you still double-check every payment yourself.' },
+  { title: '“I need to hire more people.”', text: 'Your team is busy, but their day goes on copying, chasing and checking.' },
+  { title: '“Did anyone send that invoice?”', text: 'The job is done, nobody invoices it, and by the time anyone notices, the client company no longer exists.' },
+  { title: '“Enquiries slip through.”', text: 'A client asks, nobody answers in time, and the booking goes somewhere else.' },
+];
+const principles = [
+  { title: 'I find the real problem first.', text: "Before any AI or automation, I look at how your business runs: the people, the processes, the money. If a clearer process fixes it, I'll tell you, and you won't pay for software you don't need." },
+  { title: 'An independent view.', text: 'I come in with no agenda to sell you a platform or a subscription. I look at how your business works, find the problems worth solving and recommend the simplest practical fix.' },
+  { title: 'I design and build it myself.', text: "I'm a software engineer, so the person who diagnoses the problem is the person who builds the fix. Nothing gets lost between a consultant and a developer." },
+  { title: 'Your team on board.', text: 'I ran a company and hired people, so I know new systems worry staff. I involve your team from day one, and every change comes with a short video walkthrough: how it works, and what to do when something goes wrong. New staff learn from the same videos.' },
+  { title: 'Maintainable and economical.', text: 'Systems your business can keep using after I hand them over: clear documentation, sensible running costs, no unnecessary subscriptions.' },
+];
+const steps = [
+  { label: '01 · Free, 30 minutes', title: 'Diagnostic call', text: "You tell me how things run today. I tell you the two or three biggest problems I hear, and whether I'm the right person to fix them." },
+  {
+    label: '02 · 2 weeks, from €2,500',
+    title: 'AI and automation check-up',
+    text: 'An independent view of where your time and money go. I talk to you and your team, on site or remotely.',
+    receive: "a map of your key processes; a prioritised list of what to fix, with an estimate of what each fix saves and costs; where AI helps and where it doesn't; a 90-day plan.",
+  },
+  {
+    label: '03 · 1–4 weeks, fixed price',
+    title: 'Automation build sprint',
+    text: 'One problem solved at a time: staff and freelancer payouts, invoice tracking, AI that sorts and answers enquiries.',
+    receive: 'the working system, its documentation, and a video walkthrough for your team.',
+  },
+  { label: '04 · Monthly', title: 'Part-time CTO', text: 'I keep your systems running and improve them, advise on technology decisions (which tools to buy, keep or drop), and plan the roadmap and budget with you.' },
+];
+---
+<Base schema={[faqSchema]}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AI and automation for service businesses</p>
+      <h1>You don't need more staff. You need less admin.</h1>
+      <p class="lead">I'm Piotr Pozniak, an AI and automation consultant and software engineer based in Crete, Greece. I help service businesses find where time and money are being wasted, then design and build the systems that fix it.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={BOOKING_URL}>Book a 30-minute call</a>
+        <a class="btn btn-outline" href="#how">See how I work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap">
+      <div class="facts">
+        {facts.map((f) => (
+          <div class="fact">
+            <div class="fact-value">{f.value}</div>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="clients">
+        <p>Trusted by</p>
+        {clients.map((c) => <span>{c}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap split">
+      <h2 class="h2">Sound familiar?</h2>
+      <div class="grid-2">
+        {pains.map((p) => (
+          <div>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap split">
+      <h2 class="h2">Before you hire, ask: to do what, exactly?</h2>
+      <div class="story-body">
+        <p>An owner once told me he needed a new person for invoicing. I asked who did the invoices now.</p>
+        <blockquote>“She does, and on time. But I need her on contracts.”</blockquote>
+        <p>So he didn't need a new hire. He needed the invoices to stop taking her week. That wasn't a hiring problem. It was a process problem, and fixing it costs a fraction of a salary.</p>
+        <p class="story-end">Before you add a salary, find out what the new person would actually do. That's the first question I'll ask you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <h2 class="h2 narrow">How I work as your AI and automation consultant</h2>
+      <div class="principles">
+        {principles.map((p) => (
+          <div>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="wrap split">
+      <div class="ai-head">
+        <h2 class="h2">How I use AI, and where I don't</h2>
+        <p class="brand-line">Practical AI. Predictable systems. Human accountability.</p>
+      </div>
+      <div class="ai-body">
+        <p class="statement">AI is good at reading a messy invoice, sorting enquiries and drafting replies. It should not decide who gets paid.</p>
+        <p>So I use proven, predictable software for anything that touches money or personal data, and AI where it saves real time. I've built business software for over 15 years: AI makes me faster, and I review what it builds before it goes live. AI that works on payday, not just in the demo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2">How an AI and automation project works</h2>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li>
+            <p class="step-label">{s.label}</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {s.receive && <p class="receive"><strong>You receive:</strong> {s.receive}</p>}
+          </li>
+        ))}
+      </ol>
+      <p class="takes"><strong>What it takes from you:</strong> about two hours a week at the start, less once things run.</p>
+    </div>
+  </section>
+
+  <section class="section work" id="work">
+    <div class="wrap">
+      <h2 class="h2">AI and automation case studies</h2>
+      {featured && (
+        <div class="feature">
+          <div class="feature-main">
+            <p class="feature-tag">Featured · {featured.data.sector}</p>
+            <h3>{featured.data.title}</h3>
+            <p>{featured.data.summary}</p>
+          </div>
+          <a class="btn btn-primary" href={`/case-studies/${featured.id}/`}>Read the case study</a>
+        </div>
+      )}
+      <div class="cards">
+        {others.map((s) => (
+          <a class="card" href={`/case-studies/${s.id}/`}>
+            <p class="card-meta">{s.data.client} · {s.data.sector}</p>
+            <h3>{s.data.title}</h3>
+            <p>{s.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <blockquote>
+        <p>“I didn't know if we were breaking even, if we were losing money or making great money.”</p>
+        <footer>Brad Powell, CEO, Big Lazy Panda, on life before the system</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section sand" id="faq">
+    <div class="wrap split">
+      <h2 class="h2">Questions about AI and automation for your business</h2>
+      <dl class="faq">
+        {faq.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <h2>Before you hire, let's talk.</h2>
+      <div class="book-foot">
+        <p>30 minutes, no sales pitch. You'll leave knowing where your team's time goes, and whether you really need another person.</p>
+        <a class="btn btn-light" href={BOOKING_URL}>Book a 30-minute call</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 104px 0 72px; }
+  .hero .eyebrow { margin-bottom: 24px; }
+  .hero h1 { max-width: 1000px; font-size: clamp(44px, 7vw, 96px); line-height: 1.02; letter-spacing: -0.03em; }
+  .lead { max-width: 660px; margin-top: 36px; font-size: 20px; color: var(--text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+  .proof { padding-bottom: 88px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+  .fact { border-top: 1px solid var(--ink); padding-top: 20px; }
+  .fact-value { font-family: var(--display); font-size: 34px; letter-spacing: -1px; line-height: 1.15; }
+  .fact p { margin-top: 8px; color: var(--muted); }
+  .clients { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; margin-top: 52px; }
+  .clients p { font-size: 14px; color: var(--muted); }
+  .clients span { font-family: var(--display); font-weight: 600; font-size: 20px; color: #666; }
+
+  .sand { background: var(--sand); }
+  .split { display: flex; flex-wrap: wrap; gap: 48px 56px; }
+  .split > .h2, .split > .ai-head { flex: 1 1 300px; margin-bottom: 0; }
+  .grid-2 { flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px 40px; }
+  h3 { font-weight: 600; font-size: 21px; line-height: 1.25; margin-bottom: 8px; }
+  .grid-2 p, .principles p, .steps p, .faq dd { color: #444; }
+  .narrow { max-width: 760px; margin-bottom: 48px; }
+
+  .story { background: var(--ink); color: #fff; padding: 104px 0; }
+  .story .h2 { font-size: clamp(34px, 4.4vw, 52px); }
+  .story-body { flex: 1.3 1 520px; display: flex; flex-direction: column; gap: 24px; font-size: 18px; color: #d6d6d6; }
+  .story-body blockquote { margin: 0; padding-left: 24px; border-left: 2px solid #b5524d; font-family: var(--display); font-size: 28px; line-height: 1.3; color: #fff; }
+  .story-end { color: #fff; font-weight: 500; }
+
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+  .principles > div { border-top: 1px solid var(--ink); padding-top: 20px; }
+
+  .brand-line { margin-top: 24px; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.35; color: var(--crimson); }
+  .ai-body { flex: 1.3 1 520px; }
+  .ai-body p:not(.statement) { color: #444; font-size: 17px; }
+  .statement { margin-bottom: 28px; font-family: var(--display); font-weight: 500; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.3; letter-spacing: -0.5px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); border-top: 1px solid var(--ink); }
+  .steps li { padding: 24px 24px 28px 0; border-bottom: 1px solid var(--line); }
+  .step-label { font-size: 14px; color: var(--crimson); font-weight: 500; margin-bottom: 10px; }
+  .receive { margin-top: 12px; font-size: 14px; }
+  .receive strong { color: var(--ink); font-weight: 600; }
+  .takes { margin-top: 28px; color: var(--text); }
+  .takes strong { font-weight: 600; }
+
+  .work { padding-top: 0; }
+  .feature { background: var(--ink); color: #fff; border-radius: 8px; padding: 44px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; }
+  .feature-main { flex: 1 1 560px; min-width: 0; }
+  .feature-tag { font-size: 14px; color: #bbb; }
+  .feature h3 { font-weight: 500; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -0.5px; line-height: 1.15; margin: 14px 0; }
+  .feature-main > p:not(.feature-tag) { color: #ccc; max-width: 640px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px; }
+  .card { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
+  .card:hover { border-color: var(--crimson); }
+  .card-meta { font-size: 14px; color: var(--muted); }
+  .card h3 { font-weight: 500; font-size: 24px; margin: 10px 0; }
+  .card p:not(.card-meta) { color: #444; }
+
+  .quote { padding: 0 0 104px; }
+  .quote blockquote { max-width: 880px; margin: 0 auto; }
+  .quote blockquote p { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.25; letter-spacing: -0.5px; }
+  .quote footer { margin-top: 20px; color: var(--muted); }
+
+  .faq { flex: 2 1 560px; margin: 0; border-top: 1px solid var(--ink); }
+  .faq > div { padding: 24px 0; border-bottom: 1px solid #ddd; }
+  .faq dt { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.25; margin-bottom: 8px; }
+  .faq dd { margin: 0; }
+
+  .book { background: var(--crimson); color: #fff; padding: 112px 0 72px; }
+  .book h2 { font-size: clamp(44px, 8.5vw, 120px); line-height: 1; letter-spacing: -0.03em; }
+  .book-foot { border-top: 1px solid rgba(255, 255, 255, 0.4); margin-top: 56px; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .book-foot p { max-width: 560px; font-size: 17px; }
+</style>

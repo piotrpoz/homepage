@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { BOOKING_URL, SITE_TITLE, SITE_DESCRIPTION, UPWORK_URL, CLUTCH_URL, LINKEDIN_URL, MEDIUM_URL } from '../config';
+import { siteGraph } from '../data/schema';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description = SITE_DESCRIPTION, ogType = 'website', schema = [] } = Astro.props;
+const pageTitle = title ? `${title} — Piotr Pozniak` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const year = new Date().getFullYear();
+const jsonLd = [siteGraph, ...schema].map((s) => JSON.stringify(s).replace(/</g, '\\u003c'));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Piotr Pozniak" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="author" content="Piotr Pozniak" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
+    {jsonLd.map((s) => <script type="application/ld+json" set:html={s} />)}
+  </head>
+  <body>
+    <header class="site-nav">
+      <nav class="wrap" aria-label="Main">
+        <a class="logo" href="/">piotr pozniak</a>
+        <div class="nav-links">
+          <a href="/case-studies/">Case studies</a>
+          <a href="/#how">How I work</a>
+          <a href="/about/">About</a>
+          <a href="/articles/">Articles</a>
+          <a class="btn btn-primary" href={BOOKING_URL}>Book a call</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {year} Piotr Pozniak · Crete, Greece</span>
+        <span>
+          {UPWORK_URL ? <a href={UPWORK_URL}>100% Job Success on Upwork</a> : '100% Job Success on Upwork'}
+          {' · '}
+          <a href={CLUTCH_URL}>5.0 on Clutch</a>
+          {LINKEDIN_URL && <>{' · '}<a href={LINKEDIN_URL}>LinkedIn</a></>}
+          {' · '}
+          <a href={MEDIUM_URL}>Medium</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
