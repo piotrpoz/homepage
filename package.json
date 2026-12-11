@@ -7,7 +7,6 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/inter-tight": "^5.3.1",
     "astro": "^7.4.14"

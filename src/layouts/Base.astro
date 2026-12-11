@@ -40,7 +40,7 @@ const jsonLd = [siteGraph, ...schema].map((s) => JSON.stringify(s).replace(/</g,
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="author" content="Piotr Pozniak" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly summary" />
     {jsonLd.map((s) => <script type="application/ld+json" set:html={s} />)}
   </head>

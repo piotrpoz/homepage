@@ -14,4 +14,4 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://piotrpozniak.com/sitemap-index.xml
+Sitemap: https://piotrpozniak.com/sitemap.xml

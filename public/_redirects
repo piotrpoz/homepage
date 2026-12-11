@@ -3,3 +3,8 @@
 # so old links and search results keep working. Examples:
 # /blog/            /articles/        301
 # /pl/*             /                 301
+
+# Old sitemap addresses (WordPress, Yoast, earlier builds) point to the new sitemap
+/sitemap_index.xml   /sitemap.xml   301
+/sitemap-index.xml   /sitemap.xml   301
+/wp-sitemap.xml      /sitemap.xml   301
