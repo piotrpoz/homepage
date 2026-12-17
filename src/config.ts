@@ -1,8 +1,8 @@
 // Site-wide settings. Change these in one place.
 
-// Booking page for the 30-minute diagnostic call (Cal.com, Calendly, ...).
-// Until a real link is set, every "Book" button goes to the booking section on the homepage.
-export const BOOKING_URL = '/#book';
+// Booking page for the 30-minute diagnostic call (Calendly).
+// Every "Book" button on the site links here.
+export const BOOKING_URL = 'https://calendly.com/piotr-revisual/';
 
 export const CONTACT_EMAIL = ''; // e.g. 'hello@piotrpozniak.com'
 export const LINKEDIN_URL = ''; // full profile URL
